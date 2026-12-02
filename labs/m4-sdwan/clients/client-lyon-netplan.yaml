@@ -1,0 +1,11 @@
+# Lab M4 : VM client du LAN Lyon (Ubuntu), fichier /etc/netplan/50-lab.yaml
+# Appliquer avec : sudo netplan apply
+# Adapter le nom de l'interface (souvent ens18 sur Proxmox, voir la commande ip link)
+network:
+  version: 2
+  ethernets:
+    eth0:
+      addresses: [10.20.0.10/16]
+      routes:
+        - to: default
+          via: 10.20.0.1

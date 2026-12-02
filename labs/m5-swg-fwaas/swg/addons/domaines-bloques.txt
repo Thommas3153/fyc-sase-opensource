@@ -1,0 +1,6 @@
+# Lab M5 : domaines refusés par le SWG de SRC Corp (un par ligne, sous-domaines inclus)
+# Partage de fichiers non validé par la DSI (shadow IT, voir Module 6)
+wetransfer.com
+mega.nz
+# Domaine de test pour vérifier le blocage pendant le TP
+example.net

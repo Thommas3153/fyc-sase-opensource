@@ -1,0 +1,19 @@
+# Lab M4, bonus : faire passer l'overlay fibre (vxlan100) dans un tunnel WireGuard chiffré
+# 1. Sur chaque edge, en mode opérationnel : generate pki wireguard key-pair
+#    Noter la clé privée (pour soi) et la clé publique (pour l'autre edge).
+# 2. Coller la configuration ci-dessous en mode configuration, puis commit et save.
+set interfaces wireguard wg0 description 'Chiffrement de l overlay fibre'
+set interfaces wireguard wg0 address '10.255.255.1/30'
+set interfaces wireguard wg0 private-key '<CLE_PRIVEE_PARIS>'
+set interfaces wireguard wg0 port '51820'
+set interfaces wireguard wg0 mtu '1440'
+set interfaces wireguard wg0 peer edge-lyon public-key '<CLE_PUBLIQUE_LYON>'
+set interfaces wireguard wg0 peer edge-lyon address '198.51.100.1'
+set interfaces wireguard wg0 peer edge-lyon port '51820'
+set interfaces wireguard wg0 peer edge-lyon allowed-ips '10.255.255.2/32'
+
+# Le VXLAN fibre s'appuie désormais sur les adresses du tunnel WireGuard
+# MTU : 1500 - 60 (WireGuard IPv4) = 1440, puis 1440 - 50 (VXLAN) = 1390
+set interfaces vxlan vxlan100 source-address '10.255.255.1'
+set interfaces vxlan vxlan100 remote '10.255.255.2'
+set interfaces vxlan vxlan100 mtu '1390'

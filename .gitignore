@@ -1,0 +1,15 @@
+# Secrets : ne jamais publier
+.env
+*.key
+**/ca/sortie/
+mitmproxy-ca.pem
+*.p12
+
+# Fichiers temporaires
+*.swp
+.DS_Store
+Thumbs.db
+
+# Lab M5 : fichiers générés par mitmproxy (contiennent la clé de la CA)
+labs/m5-swg-fwaas/swg/conf/*
+!labs/m5-swg-fwaas/swg/conf/README.md

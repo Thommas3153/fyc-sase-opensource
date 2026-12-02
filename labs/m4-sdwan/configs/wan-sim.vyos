@@ -1,0 +1,7 @@
+# Lab M4 : routeur « Internet simulé » entre Paris et Lyon
+# À coller en mode configuration (commande : configure), puis commit et save.
+set system host-name 'wan-sim'
+set interfaces ethernet eth0 address '203.0.113.254/24'
+set interfaces ethernet eth0 description 'Underlay fibre Paris (vmbr41)'
+set interfaces ethernet eth1 address '198.51.100.254/24'
+set interfaces ethernet eth1 description 'Underlay fibre Lyon (vmbr42)'

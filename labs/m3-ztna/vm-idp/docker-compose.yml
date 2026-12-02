@@ -1,0 +1,47 @@
+# TP Module 3 : Keycloak derrière Caddy (HTTPS Let's Encrypt automatique)
+# Prérequis : un nom DNS public (KC_DOMAIN) pointant vers cette VM, ports 80 et 443 ouverts.
+services:
+  postgres:
+    image: postgres:16
+    environment:
+      POSTGRES_DB: keycloak
+      POSTGRES_USER: keycloak
+      POSTGRES_PASSWORD: ${KC_DB_PASSWORD}
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    restart: unless-stopped
+
+  keycloak:
+    image: quay.io/keycloak/keycloak:26.8.2
+    command: start
+    environment:
+      KC_DB: postgres
+      KC_DB_URL: jdbc:postgresql://postgres:5432/keycloak
+      KC_DB_USERNAME: keycloak
+      KC_DB_PASSWORD: ${KC_DB_PASSWORD}
+      KC_HOSTNAME: https://${KC_DOMAIN}
+      KC_HTTP_ENABLED: "true"          # Caddy termine le TLS, Keycloak écoute en HTTP sur le réseau Docker
+      KC_PROXY_HEADERS: xforwarded
+      KC_BOOTSTRAP_ADMIN_USERNAME: admin
+      KC_BOOTSTRAP_ADMIN_PASSWORD: ${KC_ADMIN_PASSWORD}
+    depends_on:
+      - postgres
+    restart: unless-stopped
+
+  caddy:
+    image: caddy:2
+    environment:
+      KC_DOMAIN: ${KC_DOMAIN}
+    ports:
+      - "80:80"
+      - "443:443"
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy_data:/data
+    depends_on:
+      - keycloak
+    restart: unless-stopped
+
+volumes:
+  pgdata:
+  caddy_data:

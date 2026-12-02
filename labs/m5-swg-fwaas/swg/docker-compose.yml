@@ -1,0 +1,14 @@
+# Lab M5 : SWG de SRC Corp (mitmproxy en proxy explicite sur le port 8080)
+# Prérequis : avoir lancé ../ca/creer-ca.sh, qui dépose conf/mitmproxy-ca.pem
+services:
+  swg:
+    image: mitmproxy/mitmproxy:latest
+    command: >
+      mitmdump --listen-host 0.0.0.0 --listen-port 8080
+      -s /addons/filtre_src_corp.py
+    ports:
+      - "8080:8080"
+    volumes:
+      - ./conf:/home/mitmproxy/.mitmproxy
+      - ./addons:/addons:ro
+    restart: unless-stopped
